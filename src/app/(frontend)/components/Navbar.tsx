@@ -48,11 +48,36 @@ const navLinks = [
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)
+  const [isClosing, setIsClosing] = useState(false)
   const { isSignedIn } = useUser()
   const clerk = useClerk()
 
+  useEffect(() => {
+    if (!isOpen) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [isOpen])
+
   const toggleMenu = () => {
-    setIsOpen(!isOpen)
+    if (isOpen) {
+      setIsOpen(false)
+      setIsClosing(true)
+      return
+    }
+
+    setIsClosing(false)
+    setIsOpen(true)
+  }
+
+  const closeMenu = () => {
+    if (!isOpen) return
+    setIsOpen(false)
+    setIsClosing(true)
   }
 
   return (
@@ -62,7 +87,7 @@ const Navbar = () => {
         <div className="wrapper">
           <div className={styles.navContent}>
             <div className={styles.leftSide}>
-              <Link href="/" className={styles.logo} onClick={() => setIsOpen(false)}>
+              <Link href="/" className={styles.logo} onClick={closeMenu}>
                 <Image
                   src="/jayk-logo.svg"
                   alt="jayk logo"
@@ -152,7 +177,10 @@ const Navbar = () => {
         <div
           id="mobile-navigation"
           aria-hidden={!isOpen}
-          className={`${styles.mobileNav} ${isOpen ? styles.mobileNavOpen : ''}`}
+          onAnimationEnd={(event) => {
+            if (event.target === event.currentTarget && isClosing) setIsClosing(false)
+          }}
+          className={`${styles.mobileNav} ${isOpen ? styles.mobileNavOpen : ''} ${isClosing ? styles.mobileNavClosing : ''}`}
         >
           <div className={`${styles.mobileNavContent} wrapper`}>
             {navLinks.map((link) => (
@@ -185,7 +213,7 @@ const Navbar = () => {
                   </div>
                 ) : (
                   <div className={styles.userProfileContainer}>
-                    <Button href="/watchlist" size="small" onClick={() => setIsOpen(false)}>
+                    <Button href="/watchlist" size="small" onClick={closeMenu}>
                       My Watchlist
                     </Button>
                     <Button
@@ -193,7 +221,7 @@ const Navbar = () => {
                       size="small"
                       color="primary"
                       href="/dashboard"
-                      onClick={() => setIsOpen(false)}
+                      onClick={closeMenu}
                     >
                       Dashboard
                     </Button>
