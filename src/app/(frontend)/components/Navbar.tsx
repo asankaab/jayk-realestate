@@ -99,7 +99,11 @@ const Navbar = () => {
                   ) : (
                     <UserButton>
                       <UserButton.MenuItems>
-                        <UserButton.Link label="Watchlist" href="/watchlist" labelIcon={<Heart size={16} />} />
+                        <UserButton.Link
+                          label="Watchlist"
+                          href="/watchlist"
+                          labelIcon={<Heart size={16} />}
+                        />
                         <UserButton.Link
                           label="Dashboard"
                           href="/dashboard"
@@ -130,16 +134,27 @@ const Navbar = () => {
                 </ClerkLoaded>
               </div>
             </div>
-            <div className={styles.hamburger} onClick={toggleMenu}>
+            <button
+              type="button"
+              className={`${styles.hamburger} ${isOpen ? styles.hamburgerOpen : ''}`}
+              onClick={toggleMenu}
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
+            >
               {/* Hamburger Icon */}
               <div></div>
               <div></div>
               <div></div>
-            </div>
+            </button>
           </div>
         </div>
-        {isOpen && (
-          <div className={styles.mobileNav + ' wrapper'}>
+        <div
+          id="mobile-navigation"
+          aria-hidden={!isOpen}
+          className={`${styles.mobileNav} ${isOpen ? styles.mobileNavOpen : ''}`}
+        >
+          <div className={`${styles.mobileNavContent} wrapper`}>
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href} onClick={toggleMenu}>
                 {link.label}
@@ -170,13 +185,15 @@ const Navbar = () => {
                   </div>
                 ) : (
                   <div className={styles.userProfileContainer}>
-                    <Button href="/watchlist" size="small" onClick={() => setIsOpen(false)}>My Watchlist</Button>
+                    <Button href="/watchlist" size="small" onClick={() => setIsOpen(false)}>
+                      My Watchlist
+                    </Button>
                     <Button
                       style={{ width: '100%', marginBottom: '0.5rem' }}
                       size="small"
                       color="primary"
                       href="/dashboard"
-                      onClick={()=>setIsOpen(false)}
+                      onClick={() => setIsOpen(false)}
                     >
                       Dashboard
                     </Button>
@@ -218,7 +235,7 @@ const Navbar = () => {
               </ClerkLoaded>
             </div>
           </div>
-        )}
+        </div>
       </nav>
     </header>
   )
