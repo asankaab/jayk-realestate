@@ -47,13 +47,17 @@ export const SearchBar = () => {
     <div className={styles.searchContainer}>
       <div className={styles.tabs}>
         <button
+          type="button"
           className={`${styles.tab} ${activeTab === 'find' ? styles.active : ''}`}
+          aria-pressed={activeTab === 'find'}
           onClick={() => handleTabChange('find')}
         >
           Find a Home
         </button>
         <button
+          type="button"
           className={`${styles.tab} ${activeTab === 'value' ? styles.active : ''}`}
+          aria-pressed={activeTab === 'value'}
           onClick={() => handleTabChange('value')}
         >
           Value Estimate
@@ -64,6 +68,7 @@ export const SearchBar = () => {
           <form className={styles.searchBar} onSubmit={handleSearchSubmit}>
             <input
               type="text"
+              aria-label="Search properties"
               placeholder="Search for properties..."
               value={searchValue}
               onChange={(e) => setSearchValue(e.target.value)}
@@ -76,18 +81,21 @@ export const SearchBar = () => {
           <div className={styles.valueForm}>
             <input
               type="number"
+              aria-label="Bathrooms"
               placeholder="Bathrooms"
               value={bathrooms}
               onChange={(e) => setBathrooms(e.target.value)}
             />
             <input
               type="number"
+              aria-label="Bedrooms"
               placeholder="Bedrooms"
               value={bedrooms}
               onChange={(e) => setBedrooms(e.target.value)}
             />
             <input
               type="number"
+              aria-label="Area in square feet"
               placeholder="Area (sqft)"
               value={area}
               onChange={(e) => setArea(e.target.value)}

@@ -34,6 +34,7 @@
 }
 
 .heading {
+  font-size: var(--font-size-4);
   font-weight: 700;
   line-height: 1.2;
   color: var(--white-color);

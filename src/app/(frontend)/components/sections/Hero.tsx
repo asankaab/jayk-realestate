@@ -1,5 +1,5 @@
 import { Building2, Home, LandPlot, Store } from 'lucide-react'
-import { Heading1, Heading4, Small } from '../Text/Text'
+import { Body, Heading1, Small } from '../Text/Text'
 import { SearchBar } from '../SearchBar'
 import styles from './Hero.module.css'
 import Button from '../Button'
@@ -20,10 +20,10 @@ export const Hero = () => {
       <div className={styles.hero + ' wrapper'}>
         <div className={styles.leftColumn}>
           <Heading1>Unlock the door to your future.</Heading1>
-          <Heading4>
+          <Body className={styles.description}>
             We are a full-service real estate company, and we can help you find the perfect place to
             live.
-          </Heading4>
+          </Body>
           <div className={styles.buttons}>
             <Button href="properties" fill="filled" color="accent">
               Explore

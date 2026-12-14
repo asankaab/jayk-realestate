@@ -15,7 +15,7 @@
     padding: var(--size-sm) var(--size-md);
     cursor: pointer;
     border-radius: 5px 5px 0 0;
-    color: var(--white-alpha);
+    color: var(--white-color);
     margin-right: 5px;
   }
   
@@ -101,4 +101,13 @@
   
   .valueForm button {
     height: 100%;
+  }
+
+  .tab:focus-visible,
+  .searchBar button:focus-visible,
+  .valueForm button:focus-visible,
+  .searchBar input:focus-visible,
+  .valueForm input:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 2px;
   }

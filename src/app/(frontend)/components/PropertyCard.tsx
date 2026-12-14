@@ -3,8 +3,8 @@ import Link from 'next/link'
 import type { Media, Property } from '@/payload-types'
 import styles from './PropertyCard.module.css'
 import Button from './Button'
-import { Share2 } from 'lucide-react'
 import { WatchlistButton } from '@/app/(frontend)/components/WatchlistButton'
+import { SharePropertyButton } from './SharePropertyButton'
 import { Body, Heading3, Small } from './Text/Text'
 import Image from 'next/image'
 
@@ -14,15 +14,16 @@ interface PropertyCardProps {
 
 export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
   const firstImage = property.images?.[0] as Media | undefined
+  const detailsLabel = `View details for ${property.title}`
 
   return (
     <div className={styles.propertyCard}>
-      <Link href={`/properties/${property.slug}`} key={property.id}>
+      <Link href={`/properties/${property.slug}`} aria-label={detailsLabel}>
         <div className={styles.propertyImageContainer}>
           {firstImage && firstImage.url ? (
             <Image
               src={firstImage.url}
-              alt={property.title}
+              alt=""
               className={styles.propertyImage}
               fill
               sizes="(max-width: 767px) min(360px, calc(90vw - 29px)), (max-width: 1023px) 45vw, 24vw"
@@ -60,14 +61,21 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
             </Small>
           </div>
           <div className={styles.buttonContainer}>
-            <Button color="primary" fill="outlined" href={`/properties/${property.slug}`}>
+            <Button
+              color="primary"
+              fill="outlined"
+              href={`/properties/${property.slug}`}
+              aria-label={detailsLabel}
+            >
               View Details
             </Button>
             <div className={styles.actionContainer}>
               <WatchlistButton propertyId={property.id} />
-              <button className={styles.actionButton}>
-                <Share2 size={16} />
-              </button>
+              <SharePropertyButton
+                title={property.title}
+                slug={property.slug || String(property.id)}
+                className={styles.actionButton}
+              />
             </div>
           </div>
         </div>

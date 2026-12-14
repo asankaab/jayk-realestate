@@ -22,6 +22,7 @@ const Button: React.FC<ButtonProps> = ({
   color = 'primary',
   className,
   style,
+  'aria-label': ariaLabel,
   type = 'button',
   replace,
   disabled,
@@ -40,7 +41,14 @@ const Button: React.FC<ButtonProps> = ({
 
   if (href) {
     return (
-      <Link href={href} replace={replace} className={buttonClasses} style={style} onClick={onClick}>
+      <Link
+        href={href}
+        replace={replace}
+        className={buttonClasses}
+        style={style}
+        onClick={onClick}
+        aria-label={ariaLabel}
+      >
         {children}
       </Link>
     )
