@@ -14,6 +14,45 @@ export const PropertyListings: React.FC<PropertyListingsProps> = ({ properties }
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const [canScrollLeft, setCanScrollLeft] = useState(false)
   const [canScrollRight, setCanScrollRight] = useState(false)
+  const dragState = useRef<{ pointerId: number; startX: number; startScrollLeft: number; moved: boolean; lastX: number; lastTime: number; velocity: number } | null>(null)
+
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    const container = scrollContainerRef.current
+    if (!container) return
+    dragState.current = { pointerId: event.pointerId, startX: event.clientX, startScrollLeft: container.scrollLeft, moved: false, lastX: event.clientX, lastTime: performance.now(), velocity: 0 }
+  }
+
+  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragState.current
+    const container = scrollContainerRef.current
+    if (!drag || !container || drag.pointerId !== event.pointerId) return
+    const delta = event.clientX - drag.startX
+    if (Math.abs(delta) > 5 && !drag.moved) {
+      drag.moved = true
+      if (event.pointerType === 'mouse') container.setPointerCapture(event.pointerId)
+    }
+    if (drag.moved) {
+      container.scrollLeft = drag.startScrollLeft - delta
+      event.preventDefault()
+      const now = performance.now()
+      const elapsed = now - drag.lastTime
+      if (elapsed > 0) drag.velocity = (event.clientX - drag.lastX) / elapsed
+      drag.lastX = event.clientX
+      drag.lastTime = now
+    }
+  }
+
+  const onPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    const container = scrollContainerRef.current
+    if (dragState.current?.pointerId === event.pointerId) {
+      const drag = dragState.current
+      if (drag.moved && event.pointerType === 'mouse' && container?.hasPointerCapture(event.pointerId)) {
+        container.releasePointerCapture(event.pointerId)
+      }
+      dragState.current = null
+    }
+  }
 
   const checkScrollability = () => {
     const container = scrollContainerRef.current
@@ -53,7 +92,7 @@ export const PropertyListings: React.FC<PropertyListingsProps> = ({ properties }
 
   return (
     <div className={styles.PropertyListingsContainer}>
-      <div className={styles.propertiesGrid} ref={scrollContainerRef}>
+      <div className={styles.propertiesGrid} ref={scrollContainerRef} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onClickCapture={(event) => { if (dragState.current?.moved) { event.preventDefault(); event.stopPropagation(); dragState.current = null } }}>
         {properties.map((property) => (
           <div key={property.id} className={styles.propertyCardWrapper}>
             <PropertyCard property={property} />

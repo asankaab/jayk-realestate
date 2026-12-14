@@ -16,6 +16,13 @@
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* Internet Explorer 10+ */
   padding-top: 5px; /* top part cut on hover fix */
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.propertiesGrid:active {
+  cursor: grabbing;
 }
 
 .propertiesGrid::-webkit-scrollbar {
