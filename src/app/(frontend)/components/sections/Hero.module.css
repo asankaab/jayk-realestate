@@ -24,6 +24,12 @@
   width: 100%;
 }
 
+.description {
+  font-size: var(--font-size-4);
+  font-weight: 700;
+  padding-block: var(--size-nl);
+}
+
 .rightColumn {
   border-radius: 10px;
 }

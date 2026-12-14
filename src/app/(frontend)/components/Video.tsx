@@ -45,6 +45,7 @@ export const Video: React.FC<VideoProps> = ({ url, className, hasMedia }) => {
           className={combinedClassName}
           width="640"
           height="360"
+          aria-label="Neighborhood overview video"
           poster="/video_thumb-optimized.webp"
           controls
           disablePictureInPicture

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import styles from './Footer.module.css'
-import { Body, Heading4, Small } from './Text/Text'
+import { Body, Heading3, Small } from './Text/Text'
 
 const buyLinks = [
   { href: '/property-search', label: 'Property Search' },
@@ -52,7 +52,7 @@ const Footer = () => {
           <div className={styles.topGrid}>
             <div className={styles.linkGroups}>
               <div className={styles.linkGroup}>
-                <Heading4 className={styles.heading}>Buy</Heading4>
+                <Heading3 className={styles.heading}>Buy</Heading3>
                 <ul className={styles.linkList}>
                   {buyLinks.map((link) => (
                     <li key={link.href}>
@@ -63,7 +63,7 @@ const Footer = () => {
               </div>
 
               <div className={styles.linkGroup}>
-                <Heading4 className={styles.heading}>Sell</Heading4>
+                <Heading3 className={styles.heading}>Sell</Heading3>
                 <ul className={styles.linkList}>
                   {sellLinks.map((link) => (
                     <li key={link.href}>
@@ -72,9 +72,9 @@ const Footer = () => {
                   ))}
                 </ul>
 
-                <Heading4 className={`${styles.heading} ${styles.headingSecondary}`}>
+                <Heading3 className={`${styles.heading} ${styles.headingSecondary}`}>
                   Links
-                </Heading4>
+                </Heading3>
                 <ul className={styles.linkList}>
                   {utilityLinks.map((link) => (
                     <li key={link.href}>
@@ -85,7 +85,7 @@ const Footer = () => {
               </div>
 
               <div className={styles.linkGroup}>
-                <Heading4 className={styles.heading}>Company</Heading4>
+                <Heading3 className={styles.heading}>Company</Heading3>
                 <ul className={styles.linkList}>
                   {companyLinks.map((link) => (
                     <li key={link.href}>

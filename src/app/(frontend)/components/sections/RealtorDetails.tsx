@@ -1,5 +1,5 @@
 import styles from './RealtorDetails.module.css'
-import { Body, Heading2, Heading4, SectionTitle } from '../Text/Text'
+import { Body, Heading3, SectionTitle } from '../Text/Text'
 import Button from '../Button'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
@@ -25,8 +25,8 @@ export default function RealtorDetails() {
                 sizes="100px"
               />
               <div className={styles.profileInfo}>
-                <Heading2 className={styles.name}>Jay Konell</Heading2>
-                <Heading4 className={styles.role}>FULL-TIME REALTOR</Heading4>
+                <Heading3 className={styles.name}>Jay Konell</Heading3>
+                <Body className={styles.role}>FULL-TIME REALTOR</Body>
               </div>
             </div>
             <div className={styles.bioBody}>

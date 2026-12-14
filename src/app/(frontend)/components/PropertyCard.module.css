@@ -21,6 +21,15 @@
   height: 100%;
 }
 
+.morePropertiesPrompt {
+  padding: 0.6rem var(--size-lg);
+  border-radius: 5px;
+  background: var(--accent-color);
+  color: var(--white-color);
+  font-size: var(--size-nl);
+  font-weight: 700;
+}
+
 .propertyCard:hover {
   transform: translateY(-5px);
   box-shadow: var(--shadow-sm);

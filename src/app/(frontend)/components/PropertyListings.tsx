@@ -6,7 +6,6 @@ import styles from './PropertyListings.module.css'
 import propertyCardStyles from './PropertyCard.module.css'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
-import Button from './Button'
 
 interface PropertyListingsProps {
   properties: Property[]
@@ -67,23 +66,28 @@ export const PropertyListings: React.FC<PropertyListingsProps> = ({ properties }
             className={propertyCardStyles.propertyCard}
             style={{ justifyContent: 'center', alignItems: 'center', textDecoration: 'none' }}
           >
-            <Button fill="filled" color="accent">
-              See More...
-            </Button>
+            <span className={propertyCardStyles.morePropertiesPrompt}>See more properties</span>
           </Link>
         </div>
       </div>
       {canScrollLeft && (
-        <button className={`${styles.scrollButton} ${styles.left}`} onClick={() => scroll('left')}>
-          <ChevronLeft />
+        <button
+          type="button"
+          className={`${styles.scrollButton} ${styles.left}`}
+          aria-label="Scroll property listings left"
+          onClick={() => scroll('left')}
+        >
+          <ChevronLeft aria-hidden="true" />
         </button>
       )}
       {canScrollRight && (
         <button
+          type="button"
           className={`${styles.scrollButton} ${styles.right}`}
+          aria-label="Scroll property listings right"
           onClick={() => scroll('right')}
         >
-          <ChevronRight />
+          <ChevronRight aria-hidden="true" />
         </button>
       )}
     </div>
