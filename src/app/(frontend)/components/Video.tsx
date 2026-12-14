@@ -48,7 +48,7 @@ export const Video: React.FC<VideoProps> = ({ url, className, hasMedia }) => {
           controls
           disablePictureInPicture
           loop
-          preload="metadata"
+          preload="none"
           onPlay={() => setIsPlaying(true)}
           onPause={handlePause}
         >
