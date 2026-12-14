@@ -1,9 +1,14 @@
 .PropertyListingsContainer {
   position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
 }
 
 .propertiesGrid {
   display: flex;
+  width: 100%;
+  min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -61,9 +66,9 @@
 }
 
 .scrollButton.left {
-  left: -20px;
+  left: var(--size-sm);
 }
 
 .scrollButton.right {
-  right: -20px;
+  right: var(--size-sm);
 }

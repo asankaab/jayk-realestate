@@ -31,7 +31,7 @@ export const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
       <Body className={styles.excerpt}>{post.excerpt}</Body>
 
       <Link href={`/blog/${post.slug || post.id}`} className={styles.readMore}>
-        <span>Read: {post.title}</span>
+        <span>Read More</span>
         <ArrowRightIcon size={16} />
       </Link>
     </article>
