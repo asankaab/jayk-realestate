@@ -50,6 +50,10 @@
   border-bottom: 1px solid var(--grey-lighter);
 }
 
+.accordionItem:last-child {
+  border-bottom: none;
+}
+
 .accordionHeader {
   width: 100%;
   text-align: left;
