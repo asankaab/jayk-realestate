@@ -26,6 +26,9 @@ export default async function EditPropertyPage({ params }: { params: Promise<{ i
   const userQuery = await payloadClient.find({
     collection: 'users',
     where: { clerkId: { equals: userId } },
+    limit: 1,
+    depth: 0,
+    select: { clerkId: true },
   })
   
   const user = userQuery.docs[0]
@@ -38,6 +41,19 @@ export default async function EditPropertyPage({ params }: { params: Promise<{ i
     property = await payloadClient.findByID({
       collection: 'properties',
       id,
+      depth: 1,
+      select: {
+        title: true,
+        addedBy: true,
+        status: true,
+        images: true,
+        description: true,
+        price: true,
+        location: true,
+        bedrooms: true,
+        bathrooms: true,
+        area: true,
+      },
     })
   } catch (error) {
     notFound()

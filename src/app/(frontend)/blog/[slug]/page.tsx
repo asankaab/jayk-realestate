@@ -8,55 +8,74 @@ import Link from 'next/link'
 import { Heading1, Heading2, Heading3, Body } from '@/app/(frontend)/components/Text/Text'
 import { RevealEmail } from '@/app/(frontend)/components/RevealEmail'
 import styles from './BlogPostPage.module.css'
+import type { BlogSummary } from '@/app/(frontend)/components/BlogCard'
+import { unstable_cache } from 'next/cache'
+
+type BlogPostData = Pick<
+  Blog,
+  'id' | 'title' | 'slug' | 'author' | 'category' | 'content' | 'excerpt' | 'createdAt'
+>
+
+const getBlogPost = unstable_cache(
+  async (slug: string) =>
+    payloadClient.find({
+      collection: 'blog',
+      depth: 1,
+      where: {
+        slug: { equals: slug },
+        status: { equals: 'published' },
+      },
+      select: {
+        title: true,
+        slug: true,
+        author: true,
+        category: true,
+        content: true,
+        excerpt: true,
+        createdAt: true,
+      },
+    }),
+  ['blog-post-by-slug'],
+  { tags: ['blog'] },
+)
+
+const getRelatedBlogPosts = unstable_cache(
+  async (category: NonNullable<Blog['category']>, slug: string) =>
+    payloadClient.find({
+      collection: 'blog',
+      depth: 0,
+      limit: 3,
+      sort: '-createdAt',
+      where: {
+        and: [
+          { status: { equals: 'published' } },
+          { category: { equals: category } },
+          { slug: { not_equals: slug } },
+        ],
+      },
+      select: {
+        title: true,
+        slug: true,
+        createdAt: true,
+        excerpt: true,
+      },
+    }),
+  ['related-blog-posts'],
+  { tags: ['blog'] },
+)
 
 const BlogPostPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
-  let post: Blog | null = null
-  let relatedPosts: Blog[] = []
+  let post: BlogPostData | null = null
+  let relatedPosts: BlogSummary[] = []
   const { slug } = await params
 
   try {
-    // Fetch the blog post
-    const postFind = await payloadClient.find({
-      collection: 'blog',
-      depth: 2,
-      where: {
-        slug: {
-          equals: slug,
-        },
-        status: {
-          equals: 'published',
-        },
-      },
-    })
+    const postFind = await getBlogPost(slug)
     post = postFind.docs[0]
 
     // Fetch related posts from same category (if applicable)
     if (post && post.category) {
-      const relatedFind = await payloadClient.find({
-        collection: 'blog',
-        depth: 1,
-        limit: 3,
-        sort: '-createdAt',
-        where: {
-          and: [
-            {
-              status: {
-                equals: 'published',
-              },
-            },
-            {
-              category: {
-                equals: post.category,
-              },
-            },
-            {
-              slug: {
-                not_equals: slug,
-              },
-            },
-          ],
-        },
-      })
+      const relatedFind = await getRelatedBlogPosts(post.category, slug)
       relatedPosts = relatedFind.docs
     }
   } catch (error) {

@@ -1,7 +1,6 @@
 import Link from 'next/link'
-import type { Blog } from '@/payload-types'
 import { Heading1, Body } from '@/app/(frontend)/components/Text/Text'
-import { BlogCard } from '@/app/(frontend)/components/BlogCard'
+import { BlogCard, type BlogSummary } from '@/app/(frontend)/components/BlogCard'
 import styles from './BlogListPage.module.css'
 import { payloadClient } from '@/app/lib/payloadClient'
 import { unstable_cache } from 'next/cache'
@@ -11,8 +10,15 @@ const getPosts = unstable_cache(
     const data = await payloadClient.find({
       collection: 'blog',
       sort: '-createdAt',
-      depth: 1, // Add depth to populate relationships
+      depth: 0,
       limit: 10,
+      where: { status: { equals: 'published' } },
+      select: {
+        title: true,
+        slug: true,
+        createdAt: true,
+        excerpt: true,
+      },
     })
 
     return data
@@ -22,7 +28,7 @@ const getPosts = unstable_cache(
 )
 
 const BlogListPage = async () => {
-  let posts: Blog[] = []
+  let posts: BlogSummary[] = []
   let totalDocs = 0
 
   try {

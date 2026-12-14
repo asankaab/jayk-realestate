@@ -84,7 +84,7 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({ images, title }) => 
           className={`${styles.mainImage} ${isLoading ? styles.mainImageLoading : ''}`}
           fill
           priority
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 70vw"
+          sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1200px) 75vw, 70vw"
           onLoad={() => setIsLoading(false)}
         />
 

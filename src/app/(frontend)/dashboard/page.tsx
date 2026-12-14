@@ -30,6 +30,14 @@ export default async function DashboardPage() {
         addedBy: { equals: user.id },
       },
       limit: 100, // For now, list up to 100
+      depth: 0,
+      select: {
+        title: true,
+        price: true,
+        location: true,
+        status: true,
+        slug: true,
+      },
     })
     properties = propertiesQuery.docs
   }

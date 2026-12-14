@@ -1,9 +1,8 @@
 import Link from 'next/link'
 import { unstable_cache } from 'next/cache'
 import { Suspense } from 'react'
-import type { Property } from '@/payload-types'
 import { payloadClient } from '@/app/lib/payloadClient'
-import { PropertyCard } from '@/app/(frontend)/components/PropertyCard'
+import { PropertyCard, type PropertyCardData } from '@/app/(frontend)/components/PropertyCard'
 import { PropertyCardSkeleton } from '@/app/(frontend)/components/PropertyCardSkeleton'
 import { SearchInput } from './SearchInput'
 import { Body, Heading1 } from '@/app/(frontend)/components/Text/Text'
@@ -20,6 +19,18 @@ const getProperties = unstable_cache(
       sort: '-createdAt',
       limit: PROPERTIES_PER_PAGE,
       page,
+      select: {
+        title: true,
+        slug: true,
+        images: true,
+        featured: true,
+        status: true,
+        price: true,
+        location: true,
+        bedrooms: true,
+        bathrooms: true,
+        area: true,
+      },
       ...(query
         ? {
             where: {
@@ -89,7 +100,7 @@ const PropertiesList = async ({
   query?: string
   requestedPage: number
 }) => {
-  let properties: Property[] = []
+  let properties: PropertyCardData[] = []
   let totalDocs = 0
   let totalPages = 1
   let currentPage = requestedPage

@@ -20,12 +20,13 @@ export default function AboutUsPage() {
         <div className={styles.mainContent}>
           <div className={styles.storySection}>
             <Image
-              src="/hero-background.jpg"
+              src="/hero-background-optimized.webp"
               alt="Beautiful house exterior"
               width={800}
               height={400}
               className={styles.storyImage}
               priority
+              sizes="(max-width: 768px) calc(100vw - 3rem), (max-width: 1200px) 55vw, 800px"
             />
 
             <div className={styles.storyText}>
@@ -79,6 +80,7 @@ export default function AboutUsPage() {
                   src="/avatar.jpeg"
                   alt="Jay Konell"
                   className={styles.profileImage}
+                  sizes="80px"
                 />
                 <div className={styles.profileDetails}>
                   <Heading4 className={styles.name}>Jay Konell</Heading4>

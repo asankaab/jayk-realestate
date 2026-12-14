@@ -39,6 +39,18 @@ export async function getWatchlist() {
     where: { id: { in: ids } },
     pagination: false,
     depth: 1,
+    select: {
+      title: true,
+      slug: true,
+      images: true,
+      featured: true,
+      status: true,
+      price: true,
+      location: true,
+      bedrooms: true,
+      bathrooms: true,
+      area: true,
+    },
   })
   return properties.docs.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id))
 }

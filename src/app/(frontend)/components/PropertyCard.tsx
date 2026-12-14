@@ -9,8 +9,23 @@ import { Body, Heading3, Small } from './Text/Text'
 import Image from 'next/image'
 
 interface PropertyCardProps {
-  property: Property
+  property: PropertyCardData
 }
+
+export type PropertyCardData = Pick<
+  Property,
+  | 'id'
+  | 'title'
+  | 'slug'
+  | 'images'
+  | 'featured'
+  | 'status'
+  | 'price'
+  | 'location'
+  | 'bedrooms'
+  | 'bathrooms'
+  | 'area'
+>
 
 export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
   const firstImage = property.images?.[0] as Media | undefined

@@ -10,33 +10,84 @@ import { WatchlistButton } from '@/app/(frontend)/components/WatchlistButton'
 import { RevealEmail } from '@/app/(frontend)/components/RevealEmail'
 import styles from './ProductPage.module.css'
 import { PropertyListings } from '../../components/PropertyListings'
+import type { PropertyCardData } from '../../components/PropertyCard'
+import { unstable_cache } from 'next/cache'
 
-const PropertyDetailsPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
-  let property: Property | null = null
-  let featuredPropertyListings: Property[] = []
-  const { slug } = await params
+type PropertyDetailsData = Pick<
+  Property,
+  | 'id'
+  | 'title'
+  | 'addedBy'
+  | 'status'
+  | 'images'
+  | 'description'
+  | 'price'
+  | 'bedrooms'
+  | 'bathrooms'
+  | 'area'
+  | 'location'
+>
 
-  try {
-    const propertyFind = await payloadClient.find({
+const getPropertyBySlug = unstable_cache(
+  async (slug: string) =>
+    payloadClient.find({
       collection: 'properties',
       depth: 1,
-      where: {
-        slug: {
-          equals: slug,
-        },
+      select: {
+        title: true,
+        addedBy: true,
+        status: true,
+        images: true,
+        description: true,
+        price: true,
+        bedrooms: true,
+        bathrooms: true,
+        area: true,
+        location: true,
       },
-    })
-    property = propertyFind.docs[0]
+      where: { slug: { equals: slug } },
+    }),
+  ['property-by-slug'],
+  { tags: ['properties'] },
+)
 
-    // Fetch Recent Listings (limit to 8 excluding current property)
-    const featuredFind = await payloadClient.find({
+const getFeaturedProperties = unstable_cache(
+  async (slug: string) =>
+    payloadClient.find({
       collection: 'properties',
       depth: 1,
+      select: {
+        title: true,
+        slug: true,
+        images: true,
+        featured: true,
+        status: true,
+        price: true,
+        location: true,
+        bedrooms: true,
+        bathrooms: true,
+        area: true,
+      },
       limit: 8,
       where: {
         and: [{ slug: { not_equals: slug } }, { featured: { equals: true } }],
       },
-    })
+    }),
+  ['featured-properties-excluding-slug'],
+  { tags: ['properties'] },
+)
+
+const PropertyDetailsPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
+  let property: PropertyDetailsData | null = null
+  let featuredPropertyListings: PropertyCardData[] = []
+  const { slug } = await params
+
+  try {
+    const propertyFind = await getPropertyBySlug(slug)
+    property = propertyFind.docs[0]
+
+    // Fetch Recent Listings (limit to 8 excluding current property)
+    const featuredFind = await getFeaturedProperties(slug)
     featuredPropertyListings = featuredFind.docs
   } catch (error) {
     console.error('Error fetching property:', error)

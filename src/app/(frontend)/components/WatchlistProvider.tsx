@@ -2,11 +2,11 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useUser } from '@clerk/nextjs'
-import type { Property } from '@/payload-types'
+import type { PropertyCardData } from './PropertyCard'
 import { getWatchlist, setPropertySaved } from '../watchlist/actions'
 
 type WatchlistState = {
-  properties: Property[]
+  properties: PropertyCardData[]
   loading: boolean
   error: string
   pending: Set<number>
@@ -20,7 +20,7 @@ export function WatchlistProvider({ children }: { children: ReactNode }) {
   const accountId = user?.id
   const currentAccount = useRef(accountId)
   currentAccount.current = accountId
-  const [state, setState] = useState<{ accountId?: string; properties: Property[] }>({
+  const [state, setState] = useState<{ accountId?: string; properties: PropertyCardData[] }>({
     properties: [],
   })
   const [loading, setLoading] = useState(true)

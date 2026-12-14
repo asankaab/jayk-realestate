@@ -1,14 +1,13 @@
 'use client'
 import React, { useRef, useState, useEffect } from 'react'
-import type { Property } from '@/payload-types'
-import { PropertyCard } from './PropertyCard'
+import { PropertyCard, type PropertyCardData } from './PropertyCard'
 import styles from './PropertyListings.module.css'
 import propertyCardStyles from './PropertyCard.module.css'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 
 interface PropertyListingsProps {
-  properties: Property[]
+  properties: PropertyCardData[]
 }
 
 export const PropertyListings: React.FC<PropertyListingsProps> = ({ properties }) => {

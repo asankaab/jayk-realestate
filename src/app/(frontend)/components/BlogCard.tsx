@@ -6,8 +6,10 @@ import type { Blog } from '@/payload-types'
 import styles from './BlogCard.module.css'
 
 interface BlogCardProps {
-  post: Blog
+  post: BlogSummary
 }
+
+export type BlogSummary = Pick<Blog, 'id' | 'title' | 'slug' | 'createdAt' | 'excerpt'>
 
 export const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
   return (

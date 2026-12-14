@@ -1,8 +1,8 @@
-import type { Property } from '@/payload-types'
 import { payloadClient } from '@/app/lib/payloadClient'
 import { unstable_cache } from 'next/cache'
 import { SectionTitle, Body } from '../Text/Text'
 import { PropertyListings } from '../PropertyListings'
+import type { PropertyCardData } from '../PropertyCard'
 
 const getProperties = unstable_cache(
   async () => {
@@ -11,6 +11,18 @@ const getProperties = unstable_cache(
       sort: '-createdAt',
       depth: 1, // Add depth to populate relationships
       limit: 10,
+      select: {
+        title: true,
+        slug: true,
+        images: true,
+        featured: true,
+        status: true,
+        price: true,
+        location: true,
+        bedrooms: true,
+        bathrooms: true,
+        area: true,
+      },
     })
 
     return data
@@ -20,7 +32,7 @@ const getProperties = unstable_cache(
 )
 
 export async function RecentListings() {
-  const { docs: properties }: { docs: Property[] } = await getProperties()
+  const { docs: properties }: { docs: PropertyCardData[] } = await getProperties()
 
   return (
     <section>

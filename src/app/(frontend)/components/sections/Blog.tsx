@@ -3,7 +3,7 @@ import styles from './Blog.module.css'
 import { SectionTitle } from '../Text/Text'
 import { payloadClient } from '@/app/lib/payloadClient'
 import Button from '../Button'
-import { BlogCard } from '../BlogCard'
+import { BlogCard, type BlogSummary } from '../BlogCard'
 import { unstable_cache } from 'next/cache'
 
 const getBlogPosts = unstable_cache(
@@ -17,7 +17,13 @@ const getBlogPosts = unstable_cache(
       },
       sort: '-createdAt',
       limit: 6,
-      depth: 1,
+      depth: 0,
+      select: {
+        title: true,
+        slug: true,
+        createdAt: true,
+        excerpt: true,
+      },
     })
 
     return data
@@ -27,7 +33,7 @@ const getBlogPosts = unstable_cache(
 )
 
 export const Blog = async () => {
-  const { docs: posts } = await getBlogPosts()
+  const { docs: posts }: { docs: BlogSummary[] } = await getBlogPosts()
 
   if (!posts || posts.length === 0) {
     return null
