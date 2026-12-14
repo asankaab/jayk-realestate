@@ -22,7 +22,7 @@ export default function RealtorDetails() {
                 src="/avatar.jpeg" // Update with actual image path
                 alt="Jay"
                 className={styles.profileImage}
-                sizes="(max-width: 768px) 100vw, 300px"
+                sizes="100px"
               />
               <div className={styles.profileInfo}>
                 <Heading2 className={styles.name}>Jay Konell</Heading2>

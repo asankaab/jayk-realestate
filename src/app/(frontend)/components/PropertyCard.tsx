@@ -25,7 +25,8 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property }) => {
               alt={property.title}
               className={styles.propertyImage}
               fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              sizes="(max-width: 767px) min(360px, calc(90vw - 29px)), (max-width: 1023px) 45vw, 24vw"
+              quality={60}
             />
           ) : (
             <div className={styles.noImagePlaceholder}>No Image</div>
