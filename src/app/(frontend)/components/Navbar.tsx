@@ -177,6 +177,7 @@ const Navbar = () => {
         <div
           id="mobile-navigation"
           aria-hidden={!isOpen}
+          inert={!isOpen}
           onAnimationEnd={(event) => {
             if (event.target === event.currentTarget && isClosing) setIsClosing(false)
           }}

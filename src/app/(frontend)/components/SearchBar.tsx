@@ -68,7 +68,7 @@ export const SearchBar = () => {
               value={searchValue}
               onChange={(e) => setSearchValue(e.target.value)}
             />
-            <button type="submit">
+            <button type="submit" aria-label="Search properties">
               <Search />
             </button>
           </form>

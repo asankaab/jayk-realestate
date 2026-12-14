@@ -1,9 +1,14 @@
 .heroContainer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   border-radius: var(--size-md);
   background-color: rgb(209, 216, 218);
-  background-image: url('/hero-background-optimized.webp');
-  background-size: cover;
-  background-position: center;
+}
+
+.heroBackground {
+  z-index: -1;
+  object-fit: cover;
 }
 
 .hero {

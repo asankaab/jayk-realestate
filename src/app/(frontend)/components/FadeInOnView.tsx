@@ -58,9 +58,6 @@ export function FadeInOnView() {
             target.style.setProperty('--fade-in-delay', `${Math.min(index, 6) * 90}ms`)
           }
 
-          // Commit the initial hidden state so elements already in view, including
-          // the hero, animate when the observer reports their first intersection.
-          target.getBoundingClientRect()
           intersectionObserver.observe(target)
         })
       }

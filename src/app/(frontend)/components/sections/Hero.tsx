@@ -3,10 +3,20 @@ import { Heading1, Heading4, Small } from '../Text/Text'
 import { SearchBar } from '../SearchBar'
 import styles from './Hero.module.css'
 import Button from '../Button'
+import Image from 'next/image'
 
 export const Hero = () => {
   return (
     <div className={styles.heroContainer + ' fluid-container'}>
+      <Image
+        src="/hero-background-optimized.webp"
+        alt=""
+        fill
+        sizes="100vw"
+        preload
+        fetchPriority="high"
+        className={styles.heroBackground}
+      />
       <div className={styles.hero + ' wrapper'}>
         <div className={styles.leftColumn}>
           <Heading1>Unlock the door to your future.</Heading1>

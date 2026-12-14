@@ -45,7 +45,7 @@ export const Video: React.FC<VideoProps> = ({ url, className, hasMedia }) => {
           className={combinedClassName}
           width="640"
           height="360"
-          poster="/video_thumb.webp"
+          poster="/video_thumb-optimized.webp"
           controls
           disablePictureInPicture
           loop
